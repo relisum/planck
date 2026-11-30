@@ -7,8 +7,8 @@ import { queryClient } from '@/shared/api/apiClient'
 import { boardApi, type Board, type BoardMember } from '@/entities/board'
 import { mockFetch, requestBody } from '../utils/fetchMock'
 
-const owner: BoardMember = { id: 'u-owner', username: 'owner', displayName: 'Owner', role: 'owner', joinedAt: new Date() }
-const member: BoardMember = { id: 'u-member', username: 'member', displayName: 'Member', role: 'member', joinedAt: new Date() }
+const owner: BoardMember = { id: 'u-owner', username: 'owner', role: 'owner', joinedAt: new Date() }
+const member: BoardMember = { id: 'u-member', username: 'member', role: 'member', joinedAt: new Date() }
 
 function makeBoard(members: BoardMember[]): Board {
   return {

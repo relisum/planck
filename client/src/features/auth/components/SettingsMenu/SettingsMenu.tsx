@@ -1,6 +1,7 @@
 import {useState} from "react"
 import {userApi} from "@/entities/user"
-import {SecuritySettings} from "@/features/auth"
+import {SecuritySettings} from "../SecuritySettings/SecuritySettings.tsx"
+import {ProfileSettings} from "../ProfileSettings/ProfileSettings.tsx"
 import {Modal} from "@/shared/components/modal/Modal.tsx"
 import {usePopover} from "@/shared/lib/usePopover.ts"
 import {useTranslation} from "react-i18next"
@@ -12,6 +13,7 @@ export function SettingsMenu() {
   const { data: user } = userApi.useMe()
   const { isOpen, toggle, close, containerRef, popoverRef } = usePopover()
   const [isSecurityOpen, setIsSecurityOpen] = useState(false)
+  const [isProfileOpen, setIsProfileOpen] = useState(false)
 
   if (!user) return null
 
@@ -20,6 +22,11 @@ export function SettingsMenu() {
   function openSecurity() {
     close()
     setIsSecurityOpen(true)
+  }
+
+  function openProfile() {
+    close()
+    setIsProfileOpen(true)
   }
 
   return (
@@ -42,6 +49,18 @@ export function SettingsMenu() {
       {isOpen && (
         <div className={settingsMenuStyles.popover} ref={popoverRef} role="menu" aria-label={t('settings.title')}>
           <span className={settingsMenuStyles.title}>{t('settings.title')}</span>
+          <button className={settingsMenuStyles.item} role="menuitem" onClick={openProfile}>
+            <span className={settingsMenuStyles.itemIcon}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+              </svg>
+            </span>
+            <span className={settingsMenuStyles.itemText}>
+              <span className={settingsMenuStyles.itemLabel}>{t('profile.title')}</span>
+              <span className={settingsMenuStyles.itemHint}>@{user.username}</span>
+            </span>
+          </button>
           <button className={settingsMenuStyles.item} role="menuitem" onClick={openSecurity}>
             <span className={settingsMenuStyles.itemIcon}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
@@ -61,6 +80,10 @@ export function SettingsMenu() {
           </button>
         </div>
       )}
+
+      <Modal isOpen={isProfileOpen} title={t('profile.title')} onClose={() => setIsProfileOpen(false)}>
+        <ProfileSettings />
+      </Modal>
 
       <Modal isOpen={isSecurityOpen} title={t('security.title')} onClose={() => setIsSecurityOpen(false)}>
         <SecuritySettings />

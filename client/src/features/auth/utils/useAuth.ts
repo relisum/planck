@@ -49,9 +49,9 @@ export function useAuth() {
     }, 'Login was cancelled.', 'Login failed')
   }
 
-  function registerWithPassword(username: string, displayName: string, password: string) {
+  function registerWithPassword(username: string, password: string) {
     return authenticate(
-      () => authApi.registerPassword(username, displayName, password),
+      () => authApi.registerPassword(username, password),
       'Registration was cancelled.',
       'Registration failed'
     )

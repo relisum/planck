@@ -12,7 +12,6 @@ import {prisma} from "../src/db/client";
                 data: {
                     id: data.user.id,
                     username: data.user.username,
-                    displayName: data.user.displayName,
                     createdAt: data.user.createdAt,
                     updatedAt: data.user.updatedAt,
                 }

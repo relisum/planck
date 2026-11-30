@@ -14,7 +14,7 @@ vi.mock('@simplewebauthn/browser', () => ({
   startRegistration: vi.fn(),
 }))
 
-const user: User = { id: 'u1', username: 'alice', displayName: 'Alice', hasPassword: true, passkeys: 0 }
+const user: User = { id: 'u1', username: 'alice', hasPassword: true, passkeys: 0 }
 
 function renderAt(form: React.ReactNode) {
   return render(
@@ -100,12 +100,11 @@ describe('RegisterForm', () => {
     renderAt(<RegisterForm />)
 
     await userEvent.type(screen.getByLabelText('Username', { selector: 'input' }), 'alice')
-    await userEvent.type(screen.getByPlaceholderText('Your name'), 'Alice')
     await userEvent.type(screen.getByPlaceholderText('At least 8 characters'), 'secret-password')
     await userEvent.click(screen.getByRole('button', { name: 'Create account' }))
 
     expect(await screen.findByText('dashboard')).toBeInTheDocument()
     expect(fetchMock.mock.calls[0][0]).toContain('/auth/register/password')
-    expect(requestBody(fetchMock)).toEqual({ username: 'alice', displayName: 'Alice', password: 'secret-password' })
+    expect(requestBody(fetchMock)).toEqual({ username: 'alice', password: 'secret-password' })
   })
 })

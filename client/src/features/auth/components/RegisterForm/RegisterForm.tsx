@@ -11,7 +11,6 @@ export function RegisterForm() {
   const { t } = useTranslation()
   const id = useId()
   const [username, setUsername] = useState('')
-  const [displayName, setDisplayName] = useState('')
   const [password, setPassword] = useState('')
   const { registerWithPassword, isLoading, error } = useAuth()
 
@@ -20,7 +19,7 @@ export function RegisterForm() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!username || !isPasswordValid || isLoading) return
-    registerWithPassword(username, displayName, password)
+    registerWithPassword(username, password)
   }
 
   return (
@@ -34,17 +33,6 @@ export function RegisterForm() {
           placeholder={t('auth.form.username-placeholder')}
           autoComplete="username"
           name="username"
-        />
-      </div>
-      <div className={registerFormStyles.field}>
-        <label htmlFor={`${id}-display-name`}>{t('auth.form.display-name')}</label>
-        <input
-          id={`${id}-display-name`}
-          value={displayName}
-          onChange={e => setDisplayName(e.target.value)}
-          placeholder={t('auth.form.display-name-placeholder')}
-          autoComplete="nickname"
-          name="planck-name"
         />
       </div>
       <div className={registerFormStyles.field}>

@@ -65,7 +65,8 @@ Push to `master` auto-deploys to production (`.github/workflows/main.yml` → SS
 - Sign-up is by **username + password** (`/auth/register/password`, scrypt hashes in `utils/password.ts`). Sign-in: password (`/auth/login/password`) or passkey (`/auth/login/begin|complete`, `@simplewebauthn/server`).
 - Passkeys are attached to an existing account from settings (`/auth/passkey/begin|complete`, authed). Older accounts may be passkey-only (`passwordHash = null`) and can set a password via `POST /auth/password`.
 - WebAuthn challenges: `db/challengeStore.ts` (Redis in production, in-memory otherwise).
-- `/auth/me` and every auth response return `{ id, username, displayName, hasPassword, passkeys }` (`loadAuthUser`).
+- `/auth/me` and every auth response return `{ id, username, hasPassword, passkeys }` (`loadAuthUser`). There is no display name: `users.display_name` is a legacy nullable column nothing reads or writes (drop it with `prisma db push --accept-data-loss` on prod, then remove from the schema). Username (= login) is changed via `PATCH /auth/username` (409 if taken; notifies the user's boards).
+- Settings (gear in both sidebars' footer): `features/auth` `SettingsMenu` → Profile (username) and Sign-in methods (password, passkeys).
 
 ## Client (`client/src`)
 

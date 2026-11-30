@@ -29,13 +29,13 @@ const boardCounts = {
 const memberSelect = {
   role: true,
   createdAt: true,
-  user: { select: { id: true, username: true, displayName: true } },
+  user: { select: { id: true, username: true } },
 } as const
 
 type MemberRow = {
   role: string
   createdAt: Date
-  user: { id: string; username: string; displayName: string }
+  user: { id: string; username: string }
 }
 
 function toMember({ role, createdAt, user }: MemberRow) {

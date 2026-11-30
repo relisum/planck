@@ -46,7 +46,7 @@ export function BoardMembers({ boardId, members, role }: BoardMembersProps) {
             <Avatar
               key={member.id}
               id={member.id}
-              name={member.displayName}
+              name={member.username}
               size="sm"
               className={boardMembersStyles.stackItem}
             />
@@ -78,13 +78,12 @@ export function BoardMembers({ boardId, members, role }: BoardMembersProps) {
 
               return (
                 <li key={member.id} className={boardMembersStyles.item}>
-                  <Avatar id={member.id} name={member.displayName} />
+                  <Avatar id={member.id} name={member.username} />
                   <div className={boardMembersStyles.info}>
                     <span className={boardMembersStyles.name}>
-                      {member.displayName}
+                      {member.username}
                       {isMe && <span className={boardMembersStyles.you}>{t('members.you')}</span>}
                     </span>
-                    <span className={boardMembersStyles.username}>@{member.username}</span>
                   </div>
 
                   {member.role === 'owner' ? (

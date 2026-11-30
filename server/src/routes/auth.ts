@@ -11,8 +11,9 @@ import {prisma} from '../db/client'
 import {challengeStore} from "../db/challengeStore"
 import {authMiddleware} from "../middleware/auth"
 import {hashPassword, verifyPassword} from "../utils/password"
-import {PasswordLoginSchema, PasswordRegisterSchema, SetPasswordSchema} from "../schemas/auth.schemas"
+import {ChangeUsernameSchema, PasswordLoginSchema, PasswordRegisterSchema, SetPasswordSchema} from "../schemas/auth.schemas"
 import {AppError} from "../middleware/errorHandler"
+import {notifyBoard} from "../realtime/events"
 
 
 export const authRouter = Router()
@@ -26,7 +27,6 @@ const COOKIE_MAX_AGE = 30 * 24 * 60 * 60 * 1000
 const authUserSelect = {
   id: true,
   username: true,
-  displayName: true,
   passwordHash: true,
   _count: { select: { passkeys: true } },
 } as const
@@ -38,8 +38,8 @@ async function loadAuthUser(userId: string) {
   const user = await prisma.user.findUnique({ where: { id: userId }, select: authUserSelect })
   if (!user) return null
 
-  const { id, username, displayName, passwordHash, _count } = user
-  return { id, username, displayName, hasPassword: passwordHash !== null, passkeys: _count.passkeys }
+  const { id, username, passwordHash, _count } = user
+  return { id, username, hasPassword: passwordHash !== null, passkeys: _count.passkeys }
 }
 
 function issueSession(res: Response, userId: string) {
@@ -70,7 +70,7 @@ authRouter.post('/passkey/begin', authMiddleware, async (req, res) => {
     rpID: RP_ID,
     userID: new TextEncoder().encode(user.id),
     userName: user.username,
-    userDisplayName: user.displayName,
+    userDisplayName: user.username,
     attestationType: 'none',
     excludeCredentials: user.passkeys.map(p => ({
       id: p.credentialId,
@@ -213,7 +213,7 @@ authRouter.post('/login/complete', async (req, res) => {
  * Регистрация по логину и паролю (альтернатива passkey)
  */
 authRouter.post('/register/password', async (req, res) => {
-  const { username, displayName, password } = PasswordRegisterSchema.parse(req.body)
+  const { username, password } = PasswordRegisterSchema.parse(req.body)
 
   const existing = await prisma.user.findUnique({ where: { username } })
   if (existing) throw new AppError(400, 'Username already taken')
@@ -221,7 +221,6 @@ authRouter.post('/register/password', async (req, res) => {
   const user = await prisma.user.create({
     data: {
       username,
-      displayName: displayName || username,
       passwordHash: await hashPassword(password),
     }
   })
@@ -266,6 +265,32 @@ authRouter.post('/password', authMiddleware, async (req, res) => {
   })
 
   res.json(await loadAuthUser(updated.id))
+})
+
+/**
+ * /username
+ * Смена имени пользователя (логина). Участники общих досок видят новое имя сразу
+ */
+authRouter.patch('/username', authMiddleware, async (req, res) => {
+  const { username } = ChangeUsernameSchema.parse(req.body)
+
+  const taken = await prisma.user.findUnique({ where: { username } })
+  if (taken && taken.id !== req.userId) throw new AppError(409, 'Username already taken')
+
+  if (!taken) {
+    try {
+      await prisma.user.update({ where: { id: req.userId }, data: { username } })
+    } catch (err) {
+      // имя заняли между проверкой и записью
+      if ((err as { code?: string }).code === 'P2002') throw new AppError(409, 'Username already taken')
+      throw err
+    }
+
+    const memberships = await prisma.boardMember.findMany({ where: { userId: req.userId }, select: { boardId: true } })
+    await Promise.all(memberships.map(m => notifyBoard(req, m.boardId)))
+  }
+
+  res.json(await loadAuthUser(req.userId))
 })
 
 /**

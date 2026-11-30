@@ -2,6 +2,7 @@ import {NavLink} from "react-router-dom"
 import {useTranslation} from "react-i18next"
 import clsx from "clsx"
 import {SectionTabs, SidebarFooter, SidebarHeader} from "@/features/sidebar"
+import {SettingsMenu} from "@/features/auth"
 import {formatDateTime} from "@/shared/lib/format.ts"
 import {useFreelanceSidebar} from "../../utils/useFreelanceSidebar.ts"
 import freelanceSidebarStyles from './freelanceSidebar.module.sass'
@@ -62,7 +63,7 @@ export function FreelanceSidebar() {
         )}
       </nav>
 
-      <SidebarFooter user={user} onLogout={onLogout} />
+      <SidebarFooter user={user} onLogout={onLogout} actions={<SettingsMenu />} />
     </aside>
   )
 }

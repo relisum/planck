@@ -5,7 +5,7 @@ import { uniqueName } from './helpers'
 
 describe('backfillBoardOwners', () => {
   it('делает владельца участником старых досок и не дублирует записи', async () => {
-    const user = await prisma.user.create({ data: { username: uniqueName('legacy'), displayName: 'Legacy' } })
+    const user = await prisma.user.create({ data: { username: uniqueName('legacy') } })
     // Доска в состоянии «до миграции» — без записи в board_members
     const board = await prisma.board.create({
       data: { userId: user.id, title: 'Old board', color: '#378ADD', order: 3000 },

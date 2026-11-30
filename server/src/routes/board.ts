@@ -26,7 +26,7 @@ boardRouter.get('/:id', async (req, res) => {
         select: {
           role: true,
           createdAt: true,
-          user: { select: { id: true, username: true, displayName: true } },
+          user: { select: { id: true, username: true } },
         }
       },
       columns: {

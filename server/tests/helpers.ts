@@ -80,7 +80,7 @@ export async function registerUser(prefix?: string) {
   const username = uniqueName(prefix)
   const res = await client.post('/auth/register/password', { username, password: PASSWORD })
   if (res.status !== 200) throw new Error(`register failed: ${JSON.stringify(res.body)}`)
-  return { client, user: res.body as { id: string; username: string; displayName: string } }
+  return { client, user: res.body as { id: string; username: string } }
 }
 
 export async function createBoard(client: Client, title = 'Board') {

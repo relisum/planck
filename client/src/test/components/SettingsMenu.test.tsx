@@ -4,15 +4,16 @@ import userEvent from '@testing-library/user-event'
 import { QueryClientProvider } from 'react-query'
 import i18n from '@/i18n'
 import { queryClient } from '@/shared/api/apiClient'
-import { SettingsMenu } from '@/widgets/sidebar/components/SettingsMenu/SettingsMenu'
+import { SettingsMenu } from '@/features/auth'
 import type { User } from '@/entities/user'
+import { mockFetch, requestBody } from '../utils/fetchMock'
 
 vi.mock('@simplewebauthn/browser', () => ({
   startAuthentication: vi.fn(),
   startRegistration: vi.fn(),
 }))
 
-const user: User = { id: 'u1', username: 'alice', displayName: 'Alice', hasPassword: true, passkeys: 1 }
+const user: User = { id: 'u1', username: 'alice', hasPassword: true, passkeys: 1 }
 
 function renderMenu(me: User = user) {
   queryClient.setQueryData('me', me)
@@ -27,6 +28,12 @@ async function openSecurity() {
   await userEvent.click(screen.getByRole('button', { name: 'Settings' }))
   await userEvent.click(screen.getByRole('menuitem', { name: /sign-in methods/i }))
   return screen.findByRole('dialog', { name: 'Sign-in methods' })
+}
+
+async function openProfile() {
+  await userEvent.click(screen.getByRole('button', { name: 'Settings' }))
+  await userEvent.click(screen.getByRole('menuitem', { name: /profile/i }))
+  return screen.findByRole('dialog', { name: 'Profile' })
 }
 
 beforeEach(async () => {
@@ -101,5 +108,44 @@ describe('SettingsMenu', () => {
     })()
     expect(within(dialog).getByText('Set password')).toBeInTheDocument()
     expect(within(dialog).queryByLabelText('Current password')).not.toBeInTheDocument()
+  })
+})
+
+describe('SettingsMenu — профиль', () => {
+  it('показывает текущее имя и сохраняет новое', async () => {
+    const fetchMock = mockFetch(() => ({ body: { ...user, username: 'alice_new' } }))
+    renderMenu()
+    const dialog = await openProfile()
+
+    const input = within(dialog).getByLabelText('Username')
+    const save = within(dialog).getByRole('button', { name: 'Save' })
+    expect(input).toHaveValue('alice')
+    expect(save).toBeDisabled()
+
+    await userEvent.clear(input)
+    await userEvent.type(input, 'alice_new')
+    await userEvent.click(save)
+
+    expect(await within(dialog).findByText('Username changed')).toBeInTheDocument()
+    expect(fetchMock.mock.calls[0][0]).toContain('/auth/username')
+    expect(requestBody(fetchMock)).toEqual({ username: 'alice_new' })
+    expect(queryClient.getQueryData<User>('me')?.username).toBe('alice_new')
+  })
+
+  it('не даёт сохранить некорректное имя и показывает ошибку занятого', async () => {
+    mockFetch(() => ({ status: 409, body: { error: 'Username already taken' } }))
+    renderMenu()
+    const dialog = await openProfile()
+    const input = within(dialog).getByLabelText('Username')
+
+    await userEvent.clear(input)
+    await userEvent.type(input, 'a b')
+    expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
+
+    await userEvent.clear(input)
+    await userEvent.type(input, 'bob')
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('This username is already taken')
   })
 })

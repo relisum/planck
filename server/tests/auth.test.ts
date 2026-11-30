@@ -10,13 +10,12 @@ describe('регистрация по паролю', () => {
     const client = new Client()
     const username = uniqueName()
 
-    const res = await client.post('/auth/register/password', { username, displayName: 'Alice', password: PASSWORD })
+    const res = await client.post('/auth/register/password', { username, password: PASSWORD })
 
     expect(res.status).toBe(200)
     expect(res.body).toEqual({
       id: expect.any(String),
       username,
-      displayName: 'Alice',
       hasPassword: true,
       passkeys: 0,
     })
@@ -25,11 +24,6 @@ describe('регистрация по паролю', () => {
     const stored = await prisma.user.findUnique({ where: { username } })
     expect(stored?.passwordHash).toMatch(/^scrypt\$/)
     expect(stored?.passwordHash).not.toContain(PASSWORD)
-  })
-
-  it('по умолчанию использует логин как отображаемое имя', async () => {
-    const { user } = await registerUser()
-    expect(user.displayName).toBe(user.username)
   })
 
   it('отклоняет занятый логин', async () => {
@@ -76,7 +70,7 @@ describe('вход по паролю', () => {
 
   it('не пускает по паролю пользователя без пароля (старый passkey-аккаунт)', async () => {
     const username = uniqueName('legacy')
-    await prisma.user.create({ data: { username, displayName: 'Legacy' } })
+    await prisma.user.create({ data: { username } })
 
     const res = await new Client().post('/auth/login/password', { username, password: PASSWORD })
     expect(res.status).toBe(400)
@@ -101,7 +95,7 @@ describe('/auth/me и выход', () => {
 describe('установка пароля', () => {
   it('passkey-пользователь задаёт пароль без текущего и затем входит по нему', async () => {
     const username = uniqueName('legacy')
-    const legacy = await prisma.user.create({ data: { username, displayName: 'Legacy' } })
+    const legacy = await prisma.user.create({ data: { username } })
     const client = await loginAs(legacy.id)
 
     const res = await client.post('/auth/password', { password: 'brand-new-pass' })
@@ -198,3 +192,46 @@ async function loginAs(userId: string) {
   client.cookie = `token=${jwt.default.sign({ userId }, process.env.JWT_SECRET!, { expiresIn: '1h' })}`
   return client
 }
+
+describe('смена имени пользователя', () => {
+  it('меняет логин: по новому можно войти, по старому — нет', async () => {
+    const { client, user } = await registerUser()
+    const next = uniqueName('renamed')
+
+    const res = await client.patch('/auth/username', { username: next })
+    expect(res.status).toBe(200)
+    expect(res.body).toMatchObject({ id: user.id, username: next })
+
+    expect((await new Client().post('/auth/login/password', { username: next, password: PASSWORD })).status).toBe(200)
+    expect((await new Client().post('/auth/login/password', { username: user.username, password: PASSWORD })).status).toBe(400)
+  })
+
+  it('отклоняет занятое и некорректное имя, своё текущее — не ошибка', async () => {
+    const { client, user } = await registerUser()
+    const other = await registerUser()
+
+    const taken = await client.patch('/auth/username', { username: other.user.username })
+    expect(taken.status).toBe(409)
+    expect(taken.body.error).toBe('Username already taken')
+
+    expect((await client.patch('/auth/username', { username: 'a b' })).status).toBe(400)
+    expect((await client.patch('/auth/username', { username: user.username })).status).toBe(200)
+  })
+
+  it('участники общей доски видят новое имя', async () => {
+    const owner = await registerUser('owner')
+    const member = await registerUser('member')
+    const board = (await owner.client.post('/boards', { title: 'Shared' })).body
+    await owner.client.post(`/boards/${board.id}/members`, { username: member.user.username })
+
+    const next = uniqueName('renamed')
+    await member.client.patch('/auth/username', { username: next })
+
+    const members = (await owner.client.get(`/boards/${board.id}/members`)).body as { id: string; username: string }[]
+    expect(members.find(m => m.id === member.user.id)?.username).toBe(next)
+  })
+
+  it('без авторизации — 401', async () => {
+    expect((await new Client().patch('/auth/username', { username: uniqueName() })).status).toBe(401)
+  })
+})

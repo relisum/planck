@@ -47,8 +47,6 @@
     "form": {
       "username": "Username",
       "username-placeholder": "Your-username",
-      "display-name": "Display name",
-      "display-name-placeholder": "Your name",
       "passkey-sign-in": "Sign in with passkey",
       "hint-sign-in": "Sign in with your password, or with a passkey if you added one on this device",
       "hint-register": "After signing up you can add a passkey to sign in with biometrics",
@@ -391,6 +389,18 @@
       "by-month": "Earnings by month",
       "no-sales": "No sales yet — the chart will appear after the first one.",
       "outcomes": "Outcomes"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "username": "Username",
+    "username-hint": "Used to sign in and shown to board members. 3–32 characters: letters, digits, _ . -",
+    "save": "Save",
+    "saved": "Username changed",
+    "errors": {
+      "taken": "This username is already taken",
+      "validation": "3–32 characters: letters, digits, _ . -",
+      "generic": "Could not change username"
     }
   }
 }

@@ -5,7 +5,6 @@ export type BoardRole = 'owner' | 'member'
 export interface BoardMember {
     id: string
     username: string
-    displayName: string
     role: BoardRole
     joinedAt: Date
 }

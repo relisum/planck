@@ -20,9 +20,14 @@ export type AuthUserResponse = User
 
 
 export const authApi = {
-  registerPassword: (username: string, displayName: string, password: string) => api<AuthUserResponse>('/auth/register/password', {
+  registerPassword: (username: string, password: string) => api<AuthUserResponse>('/auth/register/password', {
     method: 'POST',
-    body: { username, displayName, password },
+    body: { username, password },
+  }),
+
+  changeUsername: (username: string) => api<AuthUserResponse>('/auth/username', {
+    method: 'PATCH',
+    body: { username },
   }),
 
   loginPassword: (username: string, password: string) => api<AuthUserResponse>('/auth/login/password', {

@@ -9,11 +9,11 @@ import type { Board, BoardMember, BoardRole } from '@/entities/board'
 import type { User } from '@/entities/user'
 import { mockFetch, requestBody } from '../utils/fetchMock'
 
-const owner: BoardMember = { id: 'u-owner', username: 'owner', displayName: 'Olga', role: 'owner', joinedAt: new Date() }
-const member: BoardMember = { id: 'u-member', username: 'member', displayName: 'Mark', role: 'member', joinedAt: new Date() }
+const owner: BoardMember = { id: 'u-owner', username: 'owner', role: 'owner', joinedAt: new Date() }
+const member: BoardMember = { id: 'u-member', username: 'member', role: 'member', joinedAt: new Date() }
 
 function setMe(member: BoardMember) {
-  const me: User = { id: member.id, username: member.username, displayName: member.displayName, hasPassword: true, passkeys: 0 }
+  const me: User = { id: member.id, username: member.username, hasPassword: true, passkeys: 0 }
   queryClient.setQueryData('me', me)
 }
 
@@ -46,8 +46,8 @@ describe('BoardMembers — владелец', () => {
     await userEvent.click(screen.getByRole('button', { name: /share/i }))
     const dialog = screen.getByRole('dialog', { name: 'Members' })
 
-    expect(within(dialog).getByText('Olga')).toBeInTheDocument()
-    expect(within(dialog).getByText('@member')).toBeInTheDocument()
+    expect(within(dialog).getByText('owner')).toBeInTheDocument()
+    expect(within(dialog).getByText('member')).toBeInTheDocument()
     expect(within(dialog).getByText('Owner')).toBeInTheDocument()
     expect(within(dialog).getByText('(you)')).toBeInTheDocument()
     expect(within(dialog).getAllByRole('button', { name: 'Remove from board' })).toHaveLength(1)

@@ -16,9 +16,9 @@ export function SidebarFooter({ user, onLogout, actions }: SidebarFooterProps) {
     <div className={sidebarFooterStyles.container}>
       <div className={sidebarFooterStyles.user}>
         <div className={sidebarFooterStyles.userAvatar}>
-          {user.displayName[0].toUpperCase()}
+          {user.username[0]?.toUpperCase()}
         </div>
-        <span className={sidebarFooterStyles.userName}>{user.displayName}</span>
+        <span className={sidebarFooterStyles.userName}>{user.username}</span>
       </div>
       <div className={sidebarFooterStyles.actions}>
         {actions}

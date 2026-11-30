@@ -14,7 +14,7 @@ vi.mock('@simplewebauthn/browser', () => ({
   startRegistration: vi.fn(),
 }))
 
-const passkeyOnly: User = { id: 'u1', username: 'legacy', displayName: 'Legacy', hasPassword: false, passkeys: 1 }
+const passkeyOnly: User = { id: 'u1', username: 'legacy', hasPassword: false, passkeys: 1 }
 const withPassword: User = { ...passkeyOnly, hasPassword: true }
 
 function renderSettings(me: User) {

@@ -19,7 +19,8 @@ datasource db {
 model User {
   id          String    @id @default(uuid())
   username    String    @unique
-  displayName  String    @map("display_name")
+  /// устаревшая колонка: не используется, удалить вместе с колонкой в базе (prisma db push --accept-data-loss)
+  displayName  String?   @map("display_name")
   /// scrypt-хеш пароля; null — пользователь входит только по passkey
   passwordHash String?   @map("password_hash")
   createdAt   DateTime  @default(now()) @map("created_at")
