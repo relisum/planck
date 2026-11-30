@@ -2,7 +2,7 @@ import { DragDropProvider } from '@dnd-kit/react'
 import { useDragEnd } from '@/widgets/sidebar/utils/useDragEnd'
 import type { Board } from '@/entities/board'
 import type { User } from '@/entities/user'
-import { Column, BoardSearch, useBoardSearch, Recover, SidebarHeader, SidebarFooter } from '@/features/sidebar'
+import { Column, BoardSearch, useBoardSearch, Recover, SidebarHeader, SidebarFooter, SectionTabs } from '@/features/sidebar'
 import { SettingsMenu } from './SettingsMenu/SettingsMenu'
 import { useTranslation } from 'react-i18next'
 import { dragLock } from '@/shared/lib/dragLock'
@@ -45,6 +45,8 @@ export function Sidebar({
   return (
     <aside className={sidebarStyles.container}>
       <SidebarHeader />
+
+      <SectionTabs />
 
       <BoardSearch value={query} onChange={setQuery} />
 

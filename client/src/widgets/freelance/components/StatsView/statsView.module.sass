@@ -1,0 +1,180 @@
+@use '@/shared/styles/variables' as *
+
+
+.main
+  flex-direction: column
+  align-items: stretch
+  gap: $xl
+  overflow-y: auto
+  padding: $md $sm $xxxl
+
+.loading
+  margin: auto
+
+.header
+  padding: 0 $xs
+
+.title
+  font-size: 15px
+  font-weight: 600
+  letter-spacing: -0.01em
+
+.label
+  font-size: .75rem
+  font-weight: 600
+  color: $font-muted
+  text-transform: uppercase
+  letter-spacing: 0.05em
+
+.tiles
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))
+  gap: $md
+
+.tile, .card
+  display: flex
+  flex-direction: column
+  gap: $sm
+  min-width: 0
+  padding: $lg $xl
+  background: $background
+  border-radius: $sm
+  @include shadow(1px, 2px)
+
+.value
+  font-size: 1.5rem
+  font-weight: 600
+  letter-spacing: -0.02em
+  font-variant-numeric: tabular-nums
+
+.hint
+  font-size: 12px
+  color: $font-muted
+
+.row
+  display: grid
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr)
+
+  @media (max-width: 900px)
+    grid-template-columns: 1fr
+  gap: $md
+  align-items: start
+
+.empty
+  padding: $xl 0
+  font-size: $font-size
+  line-height: 1.5
+  color: $font-muted
+
+/* Столбцы по месяцам: одна серия — один цвет акцента, без легенды */
+.chart
+  display: grid
+  grid-template-columns: repeat(12, 1fr)
+  gap: 2px
+  height: 180px
+  padding-top: $md
+
+.column
+  display: flex
+  flex-direction: column
+  gap: $xs
+  min-width: 0
+  outline: none
+
+  &:hover, &:focus-visible
+    .tooltip
+      opacity: 1
+      transform: translate(-50%, 0)
+
+    .bar
+      background: color-mix(in srgb, var(--font-choose) 80%, var(--font))
+
+    .track
+      background: $hover
+
+.track
+  position: relative
+  flex: 1
+  display: flex
+  align-items: flex-end
+  justify-content: center
+  border-bottom: 1px solid $border
+  border-radius: 4px 4px 0 0
+  transition: background 0.12s
+
+.bar
+  width: min(70%, 22px)
+  border-radius: 4px 4px 0 0
+  background: $font-choose
+  transition: background 0.12s
+
+.tooltip
+  position: absolute
+  bottom: calc(100% + 4px)
+  left: 50%
+  z-index: 2
+  display: flex
+  flex-direction: column
+  gap: 2px
+  padding: 6px 8px
+  border: 1px solid $border
+  border-radius: 6px
+  background: $background
+  font-size: 11px
+  color: $font-muted
+  white-space: nowrap
+  pointer-events: none
+  opacity: 0
+  transform: translate(-50%, 4px)
+  transition: opacity 0.12s, transform 0.12s
+  @include shadow(4px, 12px)
+
+  strong
+    font-size: 12px
+    color: $font
+
+.month
+  font-size: 10px
+  color: $font-muted
+  text-align: center
+  white-space: nowrap
+  overflow: hidden
+
+.outcomes
+  display: flex
+  flex-direction: column
+  gap: $md
+  list-style: none
+
+.outcome
+  display: grid
+  grid-template-columns: 84px 1fr 32px
+  align-items: center
+  gap: $sm
+  font-size: $font-size
+
+  &[data-key="sold"] .outcomeBar
+    background: $done
+
+  &[data-key="refused"] .outcomeBar
+    background: $font-muted
+
+.outcomeLabel
+  color: color-mix(in srgb, var(--font-muted) 30%, var(--font))
+  white-space: nowrap
+
+.outcomeTrack
+  height: 10px
+  border-radius: 0 4px 4px 0
+  background: $background__muted
+
+.outcomeBar
+  display: block
+  height: 100%
+  border-radius: 0 4px 4px 0
+  background: $font-choose
+
+.outcomeValue
+  text-align: right
+  font-weight: 500
+  font-variant-numeric: tabular-nums

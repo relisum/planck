@@ -300,5 +300,121 @@
   },
   "theme": {
     "toggle": "Тёмная тема"
+  },
+  "sections": {
+    "label": "Разделы",
+    "boards": "Доски",
+    "freelance": "Фриланс"
+  },
+  "freelance": {
+    "nav": {
+      "title": "Фриланс",
+      "sites": "Сайты",
+      "stats": "Статистика",
+      "upcoming": "Ближайшие встречи",
+      "no-upcoming": "Встреч не запланировано"
+    },
+    "stage": {
+      "collect": "Сбор данных",
+      "build": "Вёрстка",
+      "show": "Показ",
+      "edits": "Правки"
+    },
+    "status": {
+      "active": "В работе",
+      "sold": "Продан",
+      "refused": "Отказ"
+    },
+    "groups": {
+      "sold": "Проданы",
+      "refused": "Отказы"
+    },
+    "filter": {
+      "all": "Все",
+      "search": "Поиск по названию, городу, нише",
+      "nothing": "Нет сайтов по фильтру"
+    },
+    "create": {
+      "label": "Новый сайт",
+      "placeholder": "Новый сайт — название и Enter"
+    },
+    "empty": "Сайтов пока нет. Добавьте первый: хватит названия компании, ссылки и заметки можно заполнить потом.",
+    "links": {
+      "yandexUrl": "Яндекс Карты",
+      "gisUrl": "2ГИС",
+      "oldUrl": "Старый сайт",
+      "draftUrl": "Черновик",
+      "prodUrl": "Прод"
+    },
+    "card": {
+      "sell": "Отметить проданным",
+      "unsell": "Вернуть в работу",
+      "questions_one": "{{count}} вопрос к заказчику",
+      "questions_few": "{{count}} вопроса к заказчику",
+      "questions_many": "{{count}} вопросов к заказчику",
+      "questions_other": "{{count}} вопроса к заказчику",
+      "edits_one": "{{count}} правка",
+      "edits_few": "{{count}} правки",
+      "edits_many": "{{count}} правок",
+      "edits_other": "{{count}} правки"
+    },
+    "sold": {
+      "title": "Продан: {{title}}",
+      "price": "Сумма",
+      "date": "Дата продажи",
+      "hint": "Сайт будет отмечен выполненным и попадёт в статистику.",
+      "confirm": "Отметить проданным"
+    },
+    "panel": {
+      "title": "Название сайта",
+      "city": "Город",
+      "niche": "Ниша",
+      "stage": "Этап",
+      "sell": "Продан",
+      "refuse": "Отказ",
+      "reopen": "Вернуть в работу",
+      "edit-sale": "Изменить",
+      "events": "Встречи и показы",
+      "event-date": "Дата и время",
+      "event-title": "Что",
+      "event-default": "Показ",
+      "event-placeholder": "Показ, созвон…",
+      "brief": "ТЗ и пожелания",
+      "brief-placeholder": "Пожелания заказчика: стиль, примеры, что обязательно…",
+      "links": "Ссылки",
+      "open-link": "Открыть ссылку",
+      "questions": "Уточнить у заказчика",
+      "question-placeholder": "Добавить вопрос…",
+      "edits": "Правки",
+      "edit-placeholder": "Добавить правку…",
+      "notes": "Заметки",
+      "notes-placeholder": "Всё остальное",
+      "delete-item": "Удалить",
+      "created": "Добавлен {{date}}",
+      "closed-sold": "продан {{date}}",
+      "closed-refused": "отказ {{date}}"
+    },
+    "stats": {
+      "earned": "Заработано",
+      "average": "Средний чек",
+      "conversion": "Конверсия",
+      "conversion-hint": "{{sold}} из {{decided}} с решением",
+      "days": "Срок до продажи",
+      "days-value_one": "{{count}} день",
+      "days-value_few": "{{count}} дня",
+      "days-value_many": "{{count}} дней",
+      "days-value_other": "{{count}} дня",
+      "total_one": "всего {{count}} сайт",
+      "total_few": "всего {{count}} сайта",
+      "total_many": "всего {{count}} сайтов",
+      "total_other": "всего {{count}} сайта",
+      "sold-count_one": "{{count}} продажа",
+      "sold-count_few": "{{count}} продажи",
+      "sold-count_many": "{{count}} продаж",
+      "sold-count_other": "{{count}} продажи",
+      "by-month": "Заработок по месяцам",
+      "no-sales": "Продаж пока нет — график появится после первой.",
+      "outcomes": "Итоги"
+    }
   }
 }

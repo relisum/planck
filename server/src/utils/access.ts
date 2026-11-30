@@ -47,3 +47,29 @@ export async function requireSubtaskAccess(subtaskId: string, userId: string) {
   if (!subtask) throw new AppError(404, 'Subtask not found')
   return subtask
 }
+
+export async function requireSiteAccess(siteId: string, userId: string) {
+  const site = await prisma.site.findFirst({
+    where: { id: siteId, deletedAt: null, board: { members: { some: { userId } } } },
+  })
+  if (!site) throw new AppError(404, 'Site not found')
+  return site
+}
+
+export async function requireSiteEventAccess(eventId: string, userId: string) {
+  const event = await prisma.siteEvent.findFirst({
+    where: { id: eventId, deletedAt: null, site: { deletedAt: null, board: { members: { some: { userId } } } } },
+    include: { site: { select: { boardId: true } } },
+  })
+  if (!event) throw new AppError(404, 'Event not found')
+  return event
+}
+
+export async function requireSiteItemAccess(itemId: string, userId: string) {
+  const item = await prisma.siteItem.findFirst({
+    where: { id: itemId, deletedAt: null, site: { deletedAt: null, board: { members: { some: { userId } } } } },
+    include: { site: { select: { boardId: true } } },
+  })
+  if (!item) throw new AppError(404, 'Item not found')
+  return item
+}

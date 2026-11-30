@@ -53,12 +53,15 @@ model Board {
   title     String
   color     String
   order     Float
+  /// "board" — обычная доска; "freelance" — скрытое пространство раздела /freelance (не показывается в списке досок)
+  kind      String    @default("board")
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
   columns   Column[]
   tasks     Task[]
   members   BoardMember[]
+  sites     Site[]
   user      User      @relation(fields: [userId], references: [id])
 
   @@index([userId])
@@ -132,4 +135,69 @@ model Subtasks {
   @@index([taskId])
   @@index([order])
   @@map("subtasks")
+}
+
+/// Сайт заказчика в разделе /freelance
+model Site {
+  id        String      @id @default(uuid())
+  boardId   String      @map("board_id")
+  title     String
+  city      String      @default("")
+  niche     String      @default("")
+  /// этап работы: collect | build | show | edits
+  stage     String      @default("collect")
+  /// active — в работе; sold — продан; refused — заказчик отказался
+  status    String      @default("active")
+  /// сумма продажи в рублях
+  price     Int?
+  /// когда продан или получен отказ
+  closedAt  DateTime?   @map("closed_at")
+  brief     String      @default("")
+  notes     String      @default("")
+  yandexUrl String      @default("") @map("yandex_url")
+  gisUrl    String      @default("") @map("gis_url")
+  oldUrl    String      @default("") @map("old_url")
+  draftUrl  String      @default("") @map("draft_url")
+  prodUrl   String      @default("") @map("prod_url")
+  order     Float
+  createdAt DateTime    @default(now()) @map("created_at")
+  updatedAt DateTime    @updatedAt @map("updated_at")
+  deletedAt DateTime?   @map("deleted_at")
+  board     Board       @relation(fields: [boardId], references: [id])
+  events    SiteEvent[]
+  items     SiteItem[]
+
+  @@index([boardId])
+  @@map("sites")
+}
+
+/// Встреча или показ по сайту
+model SiteEvent {
+  id        String    @id @default(uuid())
+  siteId    String    @map("site_id")
+  at        DateTime
+  title     String    @default("")
+  done      Boolean   @default(false)
+  createdAt DateTime  @default(now()) @map("created_at")
+  deletedAt DateTime? @map("deleted_at")
+  site      Site      @relation(fields: [siteId], references: [id])
+
+  @@index([siteId])
+  @@map("site_events")
+}
+
+/// Пункт чек-листа сайта: question — уточнить у заказчика, edit — правка
+model SiteItem {
+  id        String    @id @default(uuid())
+  siteId    String    @map("site_id")
+  kind      String
+  content   String
+  done      Boolean   @default(false)
+  order     Float
+  createdAt DateTime  @default(now()) @map("created_at")
+  deletedAt DateTime? @map("deleted_at")
+  site      Site      @relation(fields: [siteId], references: [id])
+
+  @@index([siteId])
+  @@map("site_items")
 }

@@ -13,6 +13,7 @@ export const boardApi = {
       queryKey: ['board', id],
       queryFn: () => api<Board>(`/board/${id}`),
       staleTime: 30_000,
+      enabled: !!id,
       select,
     }),
 

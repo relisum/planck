@@ -286,5 +286,111 @@
   },
   "theme": {
     "toggle": "Dark theme"
+  },
+  "sections": {
+    "label": "Sections",
+    "boards": "Boards",
+    "freelance": "Freelance"
+  },
+  "freelance": {
+    "nav": {
+      "title": "Freelance",
+      "sites": "Sites",
+      "stats": "Statistics",
+      "upcoming": "Upcoming meetings",
+      "no-upcoming": "No meetings planned"
+    },
+    "stage": {
+      "collect": "Collecting",
+      "build": "Building",
+      "show": "Demo",
+      "edits": "Revisions"
+    },
+    "status": {
+      "active": "In progress",
+      "sold": "Sold",
+      "refused": "Refused"
+    },
+    "groups": {
+      "sold": "Sold",
+      "refused": "Refused"
+    },
+    "filter": {
+      "all": "All",
+      "search": "Search by name, city, niche",
+      "nothing": "No sites match the filter"
+    },
+    "create": {
+      "label": "New site",
+      "placeholder": "New site — type a name and press Enter"
+    },
+    "empty": "No sites yet. Add the first one: a company name is enough, links and notes can be filled in later.",
+    "links": {
+      "yandexUrl": "Yandex Maps",
+      "gisUrl": "2GIS",
+      "oldUrl": "Old site",
+      "draftUrl": "Draft",
+      "prodUrl": "Production"
+    },
+    "card": {
+      "sell": "Mark as sold",
+      "unsell": "Back to work",
+      "questions_one": "{{count}} open question",
+      "questions_other": "{{count}} open questions",
+      "edits_one": "{{count}} open revision",
+      "edits_other": "{{count}} open revisions"
+    },
+    "sold": {
+      "title": "Sold: {{title}}",
+      "price": "Amount",
+      "date": "Sale date",
+      "hint": "The site will be marked as completed and counted in statistics.",
+      "confirm": "Mark as sold"
+    },
+    "panel": {
+      "title": "Site name",
+      "city": "City",
+      "niche": "Niche",
+      "stage": "Stage",
+      "sell": "Sold",
+      "refuse": "Refused",
+      "reopen": "Back to work",
+      "edit-sale": "Edit sale",
+      "events": "Meetings & demos",
+      "event-date": "Date and time",
+      "event-title": "What",
+      "event-default": "Demo",
+      "event-placeholder": "Demo, call…",
+      "brief": "Brief",
+      "brief-placeholder": "Client's wishes: style, references, must-haves…",
+      "links": "Links",
+      "open-link": "Open link",
+      "questions": "Ask the client",
+      "question-placeholder": "Add a question…",
+      "edits": "Revisions",
+      "edit-placeholder": "Add a revision…",
+      "notes": "Notes",
+      "notes-placeholder": "Anything else",
+      "delete-item": "Delete",
+      "created": "Added {{date}}",
+      "closed-sold": "sold {{date}}",
+      "closed-refused": "refused {{date}}"
+    },
+    "stats": {
+      "earned": "Earned",
+      "average": "Average deal",
+      "conversion": "Conversion",
+      "conversion-hint": "{{sold}} of {{decided}} decided",
+      "days": "Time to sale",
+      "days-value_one": "{{count}} day",
+      "days-value_other": "{{count}} days",
+      "total_one": "{{count}} site in total",
+      "total_other": "{{count}} sites in total",
+      "sold-count_one": "{{count}} sale",
+      "sold-count_other": "{{count}} sales",
+      "by-month": "Earnings by month",
+      "no-sales": "No sales yet — the chart will appear after the first one.",
+      "outcomes": "Outcomes"
+    }
   }
 }

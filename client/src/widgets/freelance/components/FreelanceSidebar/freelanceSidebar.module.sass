@@ -1,0 +1,132 @@
+@use '@/shared/styles/variables' as *
+
+
+.container
+  width: 240px
+  height: 100vh
+  position: relative
+  background: $background
+  border-right: 1px solid $border
+  display: flex
+  flex-direction: column
+  padding: 20px 12px
+  gap: 20px
+  flex-shrink: 0
+  overflow: hidden
+
+.nav
+  display: flex
+  flex-direction: column
+  gap: 4px
+  flex: 1
+  min-height: 0
+  overflow-y: auto
+
+.label
+  padding: 0 8px
+  margin-bottom: 4px
+  font-size: .75rem
+  font-weight: 600
+  color: $font-muted
+  text-transform: uppercase
+  letter-spacing: 0.05em
+
+.labelGap
+  margin-top: $xl
+
+.item
+  display: flex
+  align-items: center
+  gap: 10px
+  padding: 8px 10px
+  border-radius: 8px
+  text-decoration: none
+  color: color-mix(in srgb, var(--font-muted) 30%, var(--font))
+  transition: background 0.12s
+
+  &:hover
+    background: $hover
+
+  &:focus-visible
+    outline: 2px solid $font-choose
+    outline-offset: -2px
+
+.active
+  background: $background__choose
+  color: $font-choose
+
+  .icon
+    background: $font-choose
+    color: $background
+
+.icon
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 24px
+  height: 24px
+  flex-shrink: 0
+  border-radius: $xs
+  background: $background__muted
+  color: $font-muted
+
+.title
+  flex: 1
+  font-size: $font-size
+
+.count
+  font-size: 11px
+
+.empty
+  padding: 4px 10px
+  font-size: 12px
+  line-height: 1.4
+  color: $font-muted
+
+.events
+  display: flex
+  flex-direction: column
+  gap: 2px
+  list-style: none
+
+.event
+  display: flex
+  flex-direction: column
+  gap: 3px
+  width: 100%
+  padding: 6px 10px
+  border: none
+  border-radius: 8px
+  background: none
+  text-align: left
+  cursor: pointer
+  transition: background 0.12s
+
+  &:hover
+    background: $hover
+
+  &:focus-visible
+    outline: 2px solid $font-choose
+    outline-offset: -2px
+
+  &[data-overdue="true"] .eventDate
+    color: $danger
+
+.eventDate
+  font-size: 11px
+  font-weight: 500
+  color: $font-choose
+
+.eventSite
+  font-size: $font-size
+  color: $font
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+
+.eventTitle
+  font-size: 11px
+  color: $font-muted
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis

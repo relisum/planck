@@ -59,7 +59,8 @@ boardsRouter.get('/', async (req, res) => {
   const memberships = await prisma.boardMember.findMany({
     where: {
       userId: req.userId,
-      board: { deletedAt: null },
+      // пространство /freelance — тоже доска, но в списке досок его нет
+      board: { deletedAt: null, kind: 'board' },
     },
     orderBy: { order: 'asc' },
     include: {
@@ -79,7 +80,7 @@ boardsRouter.patch('/:id/move', async (req, res) => {
   const { fromIndex, toIndex } = MoveBoardSchema.parse(req.body)
 
   const memberships = await prisma.boardMember.findMany({
-    where: { userId: req.userId, board: { deletedAt: null } },
+    where: { userId: req.userId, board: { deletedAt: null, kind: 'board' } },
     orderBy: { order: 'asc' }
   })
 

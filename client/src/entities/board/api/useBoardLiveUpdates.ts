@@ -5,6 +5,8 @@ import { dragLock } from '@/shared/lib/dragLock'
 import { remoteUpdate } from '@/shared/lib/remoteUpdate'
 
 const RETRY_MS = 250
+// Раздел /freelance живёт на скрытой доске: её события обновляют кэш сайтов (ключ из entities/site)
+const FREELANCE_KEY = 'freelance'
 // Сколько ждать после refetch, пока React применит новые данные (для FLIP-анимации)
 const SETTLE_MS = 150
 
@@ -35,9 +37,11 @@ export function useBoardLiveUpdates() {
       if (everything) {
         refetches.push(queryClient.invalidateQueries(['boards']))
         refetches.push(queryClient.invalidateQueries(['board']))
+        refetches.push(queryClient.invalidateQueries(FREELANCE_KEY))
       } else {
         if (boardsChanged) refetches.push(queryClient.invalidateQueries(['boards']))
         changedBoards.forEach(id => refetches.push(queryClient.invalidateQueries(['board', id])))
+        if (changedBoards.size > 0 || revokedBoards.size > 0) refetches.push(queryClient.invalidateQueries(FREELANCE_KEY))
         // Доступ к доске отозван — не перезапрашиваем её, только помечаем устаревшей
         revokedBoards.forEach(id => refetches.push(queryClient.invalidateQueries(['board', id], { refetchActive: false })))
       }

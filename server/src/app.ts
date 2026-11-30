@@ -6,6 +6,7 @@ import {boardsRouter} from "./routes/boards"
 import {boardRouter} from "./routes/board"
 import {columnRouter} from "./routes/column"
 import {tasksRouter} from "./routes/tasks"
+import {freelanceRouter} from "./routes/freelance"
 import {authMiddleware} from "./middleware/auth";
 import {authRouter} from "./routes/auth";
 import {githubRouter} from "./routes/github";
@@ -40,6 +41,7 @@ export function createApp() {
   app.use('/api/board', boardRouter)
   app.use('/api/column', columnRouter)
   app.use('/api/tasks', tasksRouter)
+  app.use('/api/freelance', freelanceRouter)
 
   app.use(errorHandler)
 

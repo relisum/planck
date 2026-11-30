@@ -1,0 +1,154 @@
+@use '@/shared/styles/variables' as *
+
+
+.container
+  display: flex
+  flex-direction: column
+  gap: $md
+  min-width: 0
+  padding: $md $xl $lg
+  background: $background
+  border-radius: $sm
+  color: $font
+  cursor: pointer
+  user-select: none
+  transition: box-shadow 0.15s ease, opacity 0.15s ease
+  @include shadow(1px, 2px)
+
+  &:hover
+    @include shadow
+
+  &:focus-visible
+    outline: 2px solid $font-choose
+    outline-offset: 2px
+
+  &[data-dnd-dragging]
+    @include shadow(2px, 12px)
+    transform: rotate(1.5deg) scale(1.02)
+    cursor: grabbing
+
+  &[data-dnd-placeholder="clone"]
+    opacity: 0.5
+
+  &[data-status="refused"]
+    opacity: 0.6
+
+    .title
+      text-decoration: line-through
+      color: color-mix(in srgb, var(--font-muted) 40%, var(--font))
+
+.head
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: $sm
+
+.stage
+  padding: $xxs $xs
+  border-radius: $xs
+  font-size: .625rem
+  font-weight: 500
+  white-space: nowrap
+  background: $priority-none
+  color: $font
+
+  &[data-stage="build"]
+    background: color-mix(in srgb, var(--priority-medium) 45%, transparent)
+
+  &[data-stage="show"]
+    background: $background__choose
+    color: $font-choose
+
+  &[data-stage="edits"]
+    background: color-mix(in srgb, var(--priority-high) 45%, transparent)
+
+.sold
+  background: color-mix(in srgb, var(--done) 45%, transparent)
+  color: $font
+  font-weight: 600
+
+.refused
+  background: $background__muted
+  color: $font-muted
+
+.body
+  display: flex
+  flex-direction: column
+  gap: $xxs
+  min-width: 0
+
+.title
+  font-size: .95rem
+  font-weight: 600
+  letter-spacing: -0.01em
+  overflow-wrap: anywhere
+
+.meta
+  font-size: .75rem
+  color: $font-muted
+  overflow-wrap: anywhere
+
+.event
+  display: flex
+  align-items: center
+  gap: $xs
+  min-width: 0
+  font-size: .75rem
+  color: color-mix(in srgb, var(--font-muted) 40%, var(--font))
+
+  svg
+    flex-shrink: 0
+    color: $font-muted
+
+  &[data-overdue="true"]
+    color: $danger
+
+    svg
+      color: $danger
+
+.eventTitle
+  overflow: hidden
+  text-overflow: ellipsis
+  white-space: nowrap
+  color: $font-muted
+
+.footer
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: $sm
+
+.links
+  display: flex
+  flex-wrap: wrap
+  gap: $xxs
+
+.link
+  padding: 3px 6px
+  border-radius: $xs
+  font-size: .625rem
+  font-weight: 500
+  text-decoration: none
+  color: $font-choose
+  background: $background__choose
+  transition: background 0.15s
+
+  &:hover
+    background: $button-hover
+
+  &:focus-visible
+    outline: 2px solid $font-choose
+    outline-offset: 1px
+
+.counters
+  display: flex
+  gap: $sm
+  margin-left: auto
+
+.counter
+  display: flex
+  align-items: center
+  gap: 3px
+  font-size: .7rem
+  font-weight: 500
+  color: $font-muted

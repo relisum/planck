@@ -79,7 +79,8 @@ describe('useBoardLiveUpdates', () => {
     source().emit('board', { boardId: 'b2' })
 
     await waitFor(() => expect(invalidate).toHaveBeenCalled())
-    expect(invalidatedKeys(invalidate)).toEqual([['boards'], ['board', 'b1'], ['board', 'b2']])
+    // 'freelance' — раздел /freelance живёт на скрытой доске и обновляется по тем же событиям
+    expect(invalidatedKeys(invalidate)).toEqual([['boards'], ['board', 'b1'], ['board', 'b2'], 'freelance'])
   })
 
   it('при отзыве доступа не перезапрашивает доску, а обновляет список', async () => {

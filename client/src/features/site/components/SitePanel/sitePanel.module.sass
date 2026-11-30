@@ -1,0 +1,340 @@
+@use '@/shared/styles/variables' as *
+
+
+.container
+  position: fixed
+  top: 0
+  right: 0
+  height: 100vh
+  width: min(460px, 100vw)
+  background: $background
+  border-left: 1px solid $border
+  display: flex
+  flex-direction: column
+  z-index: 11
+  color: $font
+  will-change: transform
+  @include shadow(0, 32px)
+
+.header
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  padding: 16px 20px
+  border-bottom: 1px solid $border
+  gap: 8px
+
+.status
+  display: flex
+  flex-wrap: wrap
+  justify-content: flex-end
+  align-items: center
+  gap: 6px
+  margin-left: auto
+
+.headerBtn
+  border: none
+  display: flex
+  align-items: center
+  gap: 6px
+  padding: 6px 8px
+  border-radius: 6px
+  font-size: 12px
+  color: $font
+  background-color: $background__choose
+  cursor: pointer
+  white-space: nowrap
+  transition: background 0.15s, color 0.15s
+
+  &:hover
+    background: $button-hover
+
+  &:focus-visible
+    outline: 2px solid $font-choose
+    outline-offset: 1px
+
+.delete:hover
+  background-color: $danger
+  color: $background
+
+.sell
+  background: color-mix(in srgb, var(--done) 45%, transparent)
+  font-weight: 500
+
+  &:hover
+    background: color-mix(in srgb, var(--done) 70%, transparent)
+
+.statusChip
+  padding: 6px 8px
+  border-radius: 6px
+  font-size: 12px
+  font-weight: 500
+  white-space: nowrap
+  background: $background__muted
+  color: $font-muted
+
+.statusSold
+  background: color-mix(in srgb, var(--done) 45%, transparent)
+  color: $font
+
+.body
+  flex: 1
+  overflow-y: auto
+  padding: $xl $xl $xxxl
+  display: flex
+  flex-direction: column
+  gap: $xxl
+
+.titleBlock
+  display: flex
+  flex-direction: column
+  gap: $xs
+
+%field
+  width: 100%
+  min-width: 0
+  color: $font
+  background: transparent
+  border: 1px solid transparent
+  border-radius: 6px
+  outline: none
+  transition: border-color 0.15s, background 0.15s
+
+  &:hover
+    background: $hover
+
+  &:focus
+    background: $background
+    border-color: $font-choose
+
+  &::placeholder
+    color: $font-muted
+
+.title
+  @extend %field
+  padding: 4px 6px
+  margin-left: -6px
+  font-size: 1.15rem
+  font-weight: 600
+  letter-spacing: -0.01em
+
+.metaRow
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: $xs
+  margin-left: -6px
+
+.metaInput
+  @extend %field
+  padding: 4px 6px
+  font-size: $font-size
+  color: color-mix(in srgb, var(--font-muted) 40%, var(--font))
+
+.section
+  display: flex
+  flex-direction: column
+  gap: $sm
+
+.sectionHeader
+  display: flex
+  align-items: center
+  justify-content: space-between
+
+.sectionTitle
+  font-size: 12px
+  font-weight: 500
+  color: $font-muted
+  text-transform: uppercase
+  letter-spacing: 0.04em
+
+.sectionCount
+  font-size: 11px
+  color: $font-muted
+
+.stages
+  display: grid
+  grid-template-columns: repeat(4, 1fr)
+  gap: 2px
+  padding: 2px
+  border-radius: 8px
+  background: $background__muted
+
+.stageBtn
+  padding: 6px 4px
+  border: none
+  border-radius: 6px
+  font-size: 12px
+  color: $font-muted
+  background: transparent
+  cursor: pointer
+  transition: background 0.15s, color 0.15s
+
+  &:hover
+    color: $font
+
+  &:focus-visible
+    outline: 2px solid $font-choose
+    outline-offset: 1px
+
+.stageActive
+  background: $background
+  color: $font-choose
+  font-weight: 500
+  @include shadow(1px, 2px)
+
+  &:hover
+    color: $font-choose
+
+.textarea
+  @extend %field
+  padding: 8px 10px
+  min-height: 72px
+  font-size: $font-size
+  line-height: 1.45
+  resize: vertical
+  field-sizing: content
+  max-height: 320px
+  background: $background__tasks
+  border-color: $border
+
+.list
+  display: flex
+  flex-direction: column
+  gap: 2px
+  list-style: none
+
+.row
+  display: flex
+  align-items: center
+  gap: $sm
+  min-width: 0
+
+  &:hover .rowDelete
+    opacity: 1
+
+  &[data-overdue="true"] .dateInput
+    color: $danger
+
+.rowInput
+  @extend %field
+  flex: 1
+  padding: 4px 6px
+  font-size: $font-size
+  color: color-mix(in srgb, var(--font-muted) 40%, var(--font))
+
+.rowDone
+  text-decoration: line-through
+  opacity: 0.55
+
+.rowDate
+  flex-shrink: 0
+  font-size: 11px
+  color: $font-muted
+
+.rowDelete
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 20px
+  height: 20px
+  flex-shrink: 0
+  border: none
+  background: none
+  color: $font-muted
+  opacity: 0
+  cursor: pointer
+  transition: opacity 0.15s, color 0.15s
+
+  &:hover
+    color: $danger
+
+  &:focus-visible
+    opacity: 1
+
+  @media (hover: none)
+    opacity: 1
+
+.dateInput
+  @extend %field
+  flex-shrink: 0
+  width: 172px
+  padding: 4px 6px
+  font-size: 12px
+  color: $font
+
+.addRow
+  display: flex
+  align-items: center
+  gap: $xs
+
+  .dateInput
+    border-color: $border
+
+.addInput
+  @extend %field
+  flex: 1
+  padding: 6px 8px
+  font-size: $font-size
+  border-color: $border
+  border-style: dashed
+
+.addBtn
+  flex-shrink: 0
+  padding: 6px 10px
+  font-size: 12px
+  font-weight: 500
+  color: $font-choose
+  background: $background__choose
+  border: none
+  border-radius: 6px
+  cursor: pointer
+  transition: background 0.15s
+
+  &:hover:not(:disabled)
+    background: $button-hover
+
+  &:disabled
+    opacity: 0.5
+
+.links
+  display: flex
+  flex-direction: column
+  gap: 2px
+
+.linkRow
+  display: grid
+  grid-template-columns: 96px 1fr 24px
+  align-items: center
+  gap: $xs
+
+.linkLabel
+  font-size: 12px
+  color: $font-muted
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+
+.linkInput
+  @extend %field
+  padding: 4px 6px
+  font-size: 12px
+  color: $font-choose
+
+.linkOpen
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 24px
+  height: 24px
+  border-radius: 6px
+  color: $font-muted
+  transition: background 0.15s, color 0.15s
+
+  &[href]:hover
+    background: $background__choose
+    color: $font-choose
+
+.created
+  font-size: 11px
+  color: $font-muted

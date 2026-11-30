@@ -44,6 +44,13 @@ Push to `master` auto-deploys to production (`.github/workflows/main.yml` → SS
 - Owner: delete/restore board, invite (`POST /boards/:id/members {username}`), remove (`DELETE /boards/:id/members/:userId`). Members: edit board contents, rename, leave (DELETE with own id). The owner can't leave.
 - `GET /boards` returns boards with `role` and `_count.members`; `GET /board/:id` also returns `members[]`.
 
+### Freelance (`/api/freelance`, `routes/freelance.ts`)
+
+- Client-site accounting. The workspace is a hidden board with `Board.kind = "freelance"` (regular boards are `"board"`; `GET /boards` and board moves ignore it). Members, invites and realtime go through that board (`/boards/:id/members`, `notifyBoard`).
+- `GET /freelance` resolves the user's workspace (if several, the one with most sites) or creates one; returns `{ id, role, sites }`.
+- `Site` (`stage`: collect/build/show/edits; `status`: active/sold/refused, `price`, `closedAt`), `SiteEvent` (meetings), `SiteItem` (`kind`: question/edit). Guards: `requireSiteAccess`, `requireSiteEventAccess`, `requireSiteItemAccess`.
+- One-off import of existing sites (from the freelance repo): `npx tsx scripts/import-freelance-sites.ts <username>` in `server/` (idempotent; set `DB_PATH` for prod).
+
 ### Realtime
 
 - Server-Sent Events: `GET /api/events?clientId=…` (`realtime/events.ts`, in-memory hub — single server process; switch to Redis pub/sub if it ever runs in several instances). Heartbeat every 25s, `X-Accel-Buffering: no` for nginx.
@@ -62,7 +69,7 @@ Push to `master` auto-deploys to production (`.github/workflows/main.yml` → SS
 
 ## Client (`client/src`)
 
-- Routes (`App.tsx`): `/` portfolio (public, `widgets/portfolio`), `/hire` business card (`/cv` → `/hire`), `/login`, `/dashboard/*` tracker (boards at `/dashboard/board/:id`; legacy `/board/:id` redirects), anything else → git-style 404. Production nginx already falls back to `index.html`, so new client routes need no server config.
+- Routes (`App.tsx`): `/` portfolio (public, `widgets/portfolio`), `/hire` business card (`/cv` → `/hire`), `/login`, `/dashboard/*` tracker (boards at `/dashboard/board/:id`; legacy `/board/:id` redirects), `/freelance/*` site accounting (`/freelance/site/:id` opens a site panel, `/freelance/stats`; `entities/site`, `features/site`, `widgets/freelance`, query key `'freelance'`), anything else → git-style 404. `SectionTabs` in both sidebars switches between sections. Production nginx already falls back to `index.html`, so new client routes need no server config.
 - Portfolio content: curated projects in `widgets/portfolio/model/projects.ts`, resume data in `model/resume.ts`, texts under `portfolio.*` in locales. CV PDF lives in `client/public/`.
 
 - React 19, Vite, TypeScript, react-query **v3**, @dnd-kit, GSAP animations, Sass modules, i18next (en/ru).

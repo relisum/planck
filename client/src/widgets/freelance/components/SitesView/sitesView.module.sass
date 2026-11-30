@@ -1,0 +1,183 @@
+@use '@/shared/styles/variables' as *
+
+
+.main
+  flex-direction: column
+  align-items: stretch
+  gap: $xl
+  overflow-y: auto
+  padding: $md $sm $xxxl
+
+.loading
+  margin: auto
+  color: $font
+
+.header
+  display: flex
+  flex-direction: column
+  gap: $md
+  padding: 0 $xs
+  flex-shrink: 0
+
+.heading
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: $md
+
+.title
+  font-size: 15px
+  font-weight: 600
+  color: $font
+  letter-spacing: -0.01em
+
+.toolbar
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  gap: $sm
+
+.filters
+  display: flex
+  flex-wrap: wrap
+  gap: 2px
+  padding: 2px
+  border-radius: 8px
+  background: $background__muted
+
+.filter
+  display: flex
+  align-items: center
+  gap: 6px
+  padding: 5px 10px
+  border: none
+  border-radius: 6px
+  font-size: 12px
+  color: $font-muted
+  background: transparent
+  cursor: pointer
+  transition: background 0.15s, color 0.15s
+
+  &:hover
+    color: $font
+
+  &:focus-visible
+    outline: 2px solid $font-choose
+    outline-offset: 1px
+
+.filterActive
+  background: $background
+  color: $font-choose
+  font-weight: 500
+  @include shadow(1px, 2px)
+
+  &:hover
+    color: $font-choose
+
+.filterCount
+  font-size: 11px
+  opacity: 0.7
+
+.search
+  width: 220px
+  max-width: 100%
+  padding: 6px 10px
+  font-size: 12px
+  color: $font
+  background: $background
+  border: 1px solid $border
+  border-radius: 6px
+  outline: none
+  transition: border-color 0.15s
+
+  &:focus
+    border-color: $font-choose
+
+  &::placeholder
+    color: $font-muted
+
+.content
+  display: flex
+  flex-direction: column
+  gap: $xxxl
+
+.section
+  display: flex
+  flex-direction: column
+  gap: $md
+
+.sectionTitle, .sectionToggle
+  display: flex
+  align-items: center
+  gap: $sm
+  padding: 0 $xs
+  font-size: .75rem
+  font-weight: 600
+  color: $font-muted
+  text-transform: uppercase
+  letter-spacing: 0.05em
+
+.sectionToggle
+  width: fit-content
+  border: none
+  background: none
+  cursor: pointer
+
+  &:hover
+    color: $font
+
+  &:focus-visible
+    outline: 2px solid $font-choose
+    outline-offset: 2px
+    border-radius: 4px
+
+.chevron
+  transition: transform 0.15s
+
+.chevronOpen
+  transform: rotate(90deg)
+
+.sectionCount
+  font-weight: 500
+
+.grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+  align-items: start
+  gap: $md
+
+.create
+  display: flex
+  align-items: center
+  gap: $sm
+  min-height: 52px
+  padding: $md $xl
+  border: 1.5px dashed $border
+  border-radius: $sm
+  color: $font-muted
+  transition: border-color 0.15s, background 0.15s
+
+  &:focus-within
+    border-color: $font-choose
+    background: $background
+    color: $font-choose
+
+.createInput
+  flex: 1
+  min-width: 0
+  font-size: .9rem
+  color: $font
+  background: none
+  border: none
+  outline: none
+
+  &::placeholder
+    color: $font-muted
+
+.empty
+  padding: $xl $xs
+  font-size: $font-size
+  line-height: 1.5
+  color: $font-muted
+  max-width: 52ch
