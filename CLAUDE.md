@@ -49,7 +49,6 @@ Push to `master` auto-deploys to production (`.github/workflows/main.yml` → SS
 - Client-site accounting. The workspace is a hidden board with `Board.kind = "freelance"` (regular boards are `"board"`; `GET /boards` and board moves ignore it). Members, invites and realtime go through that board (`/boards/:id/members`, `notifyBoard`).
 - `GET /freelance` resolves the user's workspace (if several, the one with most sites) or creates one; returns `{ id, role, sites }`.
 - `Site` (`stage`: collect/build/show/edits; `status`: active/sold/refused, `price`, `closedAt`), `SiteEvent` (meetings), `SiteItem` (`kind`: question/edit). Guards: `requireSiteAccess`, `requireSiteEventAccess`, `requireSiteItemAccess`.
-- One-off import of existing sites (from the freelance repo): `npx tsx scripts/import-freelance-sites.ts <username>` in `server/` (idempotent; set `DB_PATH` for prod).
 
 ### Realtime
 

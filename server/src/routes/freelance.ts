@@ -35,7 +35,7 @@ const siteInclude = {
  * Если пользователя пригласили в чужое пространство, выбираем то, где больше сайтов
  * (своё пустое, созданное при первом заходе, не мешает). Нет ни одного — создаём.
  */
-export async function resolveWorkspace(userId: string) {
+async function resolveWorkspace(userId: string) {
   const memberships = await prisma.boardMember.findMany({
     where: { userId, board: { kind: 'freelance', deletedAt: null } },
     orderBy: { createdAt: 'asc' },
