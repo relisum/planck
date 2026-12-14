@@ -27,17 +27,19 @@ export function useSubtaskManager(task: Task | null, boardId: string) {
     toggle({ subtaskId, taskId: taskRef.current.id, boardId, done })
   }, [boardId])
 
-  const handleTextChange = useCallback((subtaskId: string, content: string) => {
+  // immediate — сохранить сразу (Enter / blur), иначе с задержкой во время ввода
+  const handleTextChange = useCallback((subtaskId: string, content: string, immediate = false) => {
     if (saveTimer.current) clearTimeout(saveTimer.current)
+    saveTimer.current = null
     if (!content || !taskRef.current) return
-    saveTimer.current = setTimeout(() => {
-      change({
-        boardId,
-        taskId: taskRef.current!.id,
-        subtaskId,
-        content
-      })
-    }, 850)
+    const save = () => change({
+      boardId,
+      taskId: taskRef.current!.id,
+      subtaskId,
+      content
+    })
+    if (immediate) save()
+    else saveTimer.current = setTimeout(save, 850)
   }, [boardId])
 
   const handleAdd = useCallback((content: string) => {

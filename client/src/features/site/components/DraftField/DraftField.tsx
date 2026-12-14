@@ -16,7 +16,7 @@ interface DraftFieldProps {
 }
 
 /**
- * Поле панели сайта: сохраняет на blur, Enter (в однострочном), Escape — отмена
+ * Поле панели сайта: сохраняет на blur и Enter (в многострочном Shift+Enter — перенос), Escape — отмена
  */
 export function DraftField({ value, onCommit, normalize, required, multiline, className, placeholder, type, ...rest }: DraftFieldProps) {
   const { draft, setDraft, onFocus, onBlur, reset } = useDraft(
@@ -31,7 +31,10 @@ export function DraftField({ value, onCommit, normalize, required, multiline, cl
       reset()
       requestAnimationFrame(() => (e.target as HTMLElement).blur())
     }
-    if (e.key === 'Enter' && !multiline) (e.target as HTMLElement).blur()
+    if (e.key === 'Enter' && !(multiline && e.shiftKey) && !e.nativeEvent.isComposing) {
+      e.preventDefault()
+      e.currentTarget.blur()
+    }
   }
 
   function handleBlur() {

@@ -37,6 +37,7 @@ export function Board({ id }: BoardProps) {
     close,
     onAnimationComplete,
     handleContentChange,
+    handleContentCommit,
     handleDelete: handleDeleteSubtask,
     handleAdd,
     handleTextChange,
@@ -109,6 +110,7 @@ export function Board({ id }: BoardProps) {
           draft={draft}
           subtasks={subtasks}
           onContentChange={handleContentChange}
+          onContentCommit={handleContentCommit}
           onSubtaskToggle={handleToggle}
           onSubtaskTextChange={handleTextChange}
           onSubtaskAdd={handleAdd}

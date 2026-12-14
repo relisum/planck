@@ -17,9 +17,10 @@ interface TaskPanelProps {
   draft: string
   subtasks: Subtask[]
   onContentChange: (value: string) => void
+  onContentCommit: () => void
   onDueDateChange: (value: Date | null) => void
   onSubtaskToggle: (id: string, done: boolean) => void
-  onSubtaskTextChange: (id: string, text: string) => void
+  onSubtaskTextChange: (id: string, text: string, immediate?: boolean) => void
   onSubtaskAdd: (text: string) => void
   onSubtaskDelete: (id: string) => void
   onClose: () => void
@@ -32,6 +33,7 @@ export function TaskPanel({
   draft,
   subtasks,
   onContentChange,
+  onContentCommit,
   onSubtaskToggle,
   onSubtaskTextChange,
   onSubtaskAdd,
@@ -91,7 +93,7 @@ export function TaskPanel({
       </div>
 
       <div className={taskPanelStyles.body}>
-        <TaskEditor value={draft} onChange={onContentChange} />
+        <TaskEditor value={draft} onChange={onContentChange} onCommit={onContentCommit} />
 
         <div className={taskPanelStyles.subtasks}>
           <span className={taskPanelStyles.subtasksTitle}>{t('board.task.date.deadline')}</span>

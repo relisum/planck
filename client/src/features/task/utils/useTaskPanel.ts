@@ -83,6 +83,7 @@ export function useTaskPanel(boardId: string) {
     close,
     onAnimationComplete,
     handleContentChange,
+    handleContentCommit: flushSave,
     handleDueDateChange,
     ...subtaskManager,
   }

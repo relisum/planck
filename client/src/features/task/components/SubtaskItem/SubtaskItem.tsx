@@ -1,5 +1,6 @@
 import type {Subtask} from "@/entities/task"
 import {useEffect, useRef} from "react"
+import type * as React from "react"
 import gsap from "gsap"
 import {useTranslation} from "react-i18next"
 import subtasksStyles from '@/shared/styles/subtasks.module.sass'
@@ -9,7 +10,7 @@ import clsx from "clsx"
 interface SubtaskItemProps {
   subtask: Subtask
   onToggle: (id: string, done: boolean) => void
-  onTextChange: (id: string, text: string) => void
+  onTextChange: (id: string, text: string, immediate?: boolean) => void
   onDelete: (id: string) => void
 }
 
@@ -43,6 +44,24 @@ export function SubtaskItem({ subtask, onToggle, onTextChange, onDelete }: Subta
       ease: 'power2.in',
       onComplete: () => onDelete(subtask.id),
     })
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLSpanElement>) {
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing) return
+    e.preventDefault()
+    e.currentTarget.blur()
+  }
+
+  function handleBlur(e: React.FocusEvent<HTMLSpanElement>) {
+    const text = e.currentTarget.textContent?.trim() ?? ''
+    // пустую подзадачу не сохраняем — возвращаем прежний текст
+    if (!text) {
+      e.currentTarget.textContent = subtask.content
+      onTextChange(subtask.id, '')
+      return
+    }
+    if (text !== e.currentTarget.textContent) e.currentTarget.textContent = text
+    if (text !== subtask.content) onTextChange(subtask.id, text, true)
   }
 
   useEffect(() => {
@@ -93,6 +112,8 @@ export function SubtaskItem({ subtask, onToggle, onTextChange, onDelete }: Subta
         contentEditable
         suppressContentEditableWarning
         onInput={e => onTextChange(subtask.id, e.currentTarget.textContent ?? '')}
+        onKeyDown={handleKeyDown}
+        onBlur={handleBlur}
       />
 
       <button className={subtasksStyles.delete} onClick={handleDelete}>
